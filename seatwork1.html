@@ -1,0 +1,589 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Club Member Checker | Taro Amano ICT Portfolio</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --navy: #071B35;
+    --deep-blue: #0A2445;
+    --royal: #164B83;
+    --gold: #C9A45C;
+    --ivory: #F4F2EC;
+    --slate: #8FA8C3;
+}
+
+body {
+    background: var(--ivory);
+    font-family: 'Inter', sans-serif;
+    color: var(--navy);
+    min-height: 100vh;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: var(--navy);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.navbar-brand {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.nav-link {
+    color: white !important;
+    opacity: .8;
+    transition: .3s;
+}
+
+.nav-link:hover {
+    opacity: 1;
+}
+
+.active-nav {
+    color: var(--gold) !important;
+}
+
+/* HERO */
+
+.hero {
+    padding: 70px 0 40px;
+}
+
+.hero-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+}
+
+.hero-sub {
+    color: #607184;
+}
+
+.gold-line {
+    width: 70px;
+    height: 3px;
+    background: var(--gold);
+    margin: 20px auto;
+}
+
+/* CARD */
+
+.main-card {
+    border: none;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,.06);
+}
+
+.section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+}
+
+/* INPUTS */
+
+.form-control,
+.form-select {
+    border-radius: 12px;
+    padding: 14px;
+    border: 1px solid #d6dce3;
+}
+
+.form-control:focus,
+.form-select:focus {
+    box-shadow: 0 0 0 3px rgba(22,75,131,.12);
+    border-color: var(--royal);
+}
+
+/* VERIFY BUTTON */
+
+.btn-checker {
+    background: var(--gold);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    font-weight: 700;
+    font-size: 16px;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.btn-checker:hover {
+    background: #b8924d;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-checker:active {
+    transform: scale(.98);
+}
+
+/* RESULT */
+
+.result-panel {
+    min-height: 140px;
+    border-radius: 16px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.neutral {
+    background: #f5f6f8;
+    color: #607184;
+}
+
+.success-panel {
+    background: #edf7ef;
+    border: 1px solid #cfe6d3;
+    color: #216b35;
+}
+
+.fail-panel {
+    background: #fff0f1;
+    border: 1px solid #f2cdcf;
+    color: #a52a35;
+}
+
+.status-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+/* FOOTER */
+
+.footer {
+    margin-top: 60px;
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+<div class="container">
+
+<a class="navbar-brand" href="index.html">
+TARO AMANO
+</a>
+
+<button
+class="navbar-toggler"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#navMenu"
+aria-controls="navMenu"
+aria-expanded="false"
+aria-label="Toggle navigation">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse" id="navMenu">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+<a class="nav-link" href="index.html">Dashboard</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="skillstest.html">Element Checker</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link active-nav" href="#" aria-current="page">Club Checker</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="drill2.html">Club Members</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="creator.html">Creator</a>
+</li>
+
+</ul>
+
+</div>
+</div>
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero text-center">
+
+<div class="container">
+
+<h1 class="hero-title">
+Membership Verification System
+</h1>
+
+<div class="gold-line"></div>
+
+<p class="hero-sub">
+Locate and verify student memberships across official school organizations.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="container pb-5">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-8">
+
+<div class="card main-card">
+
+<div class="card-body p-4 p-lg-5">
+
+<h4 class="section-title mb-4">
+
+<i class="bi bi-person-check-fill text-warning me-2"></i>
+
+Club Member Checker
+
+</h4>
+
+
+<!-- SELECT CLUB -->
+
+<div class="mb-3">
+
+<label for="club" class="form-label fw-semibold">
+Select Club
+</label>
+
+<select id="club" class="form-select">
+
+<option value="varsity_basketball">
+Varsity Basketball
+</option>
+
+<option value="social_studies">
+Social Studies Club
+</option>
+
+<option value="science">
+Science Club
+</option>
+
+<option value="math">
+Math Club
+</option>
+
+<option value="cocc">
+Cadet Officer Candidate Course
+</option>
+
+<option value="varsity_volleyball">
+Varsity Volleyball
+</option>
+
+</select>
+
+</div>
+
+
+<!-- STUDENT NAME -->
+
+<div class="mb-4">
+
+<label for="student-name" class="form-label fw-semibold">
+Student Name
+</label>
+
+<input
+type="text"
+id="student-name"
+class="form-control"
+placeholder="Enter student name"
+autocomplete="off">
+
+</div>
+
+
+<!-- VERIFY MEMBERSHIP BUTTON -->
+
+<div class="d-grid mb-4">
+
+<button
+type="button"
+id="verify-button"
+class="btn btn-checker">
+
+<i class="bi bi-shield-check me-2"></i>
+
+VERIFY MEMBERSHIP
+
+</button>
+
+</div>
+
+
+<!-- RESULT PANEL -->
+
+<div
+id="result"
+class="result-panel neutral"
+role="status"
+aria-live="polite">
+
+<div class="status-icon">
+<i class="bi bi-info-circle"></i>
+</div>
+
+<div>
+Verification results will appear here.
+</div>
+
+</div>
+
+
+</div>
+</div>
+</div>
+</div>
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<div>ICT Portfolio Project • Taro Amano</div>
+
+<div class="small opacity-75">
+Club Membership Verification System
+</div>
+
+</footer>
+
+
+<!-- JAVASCRIPT MEMBERSHIP CHECKER -->
+
+<script>
+
+const clubMembers = {
+
+    varsity_basketball: [
+        "Taro Amano",
+        "Mark Herrington",
+        "Mark Magante",
+        "Ryle Benipayo"
+    ],
+
+    social_studies: [
+        "Jethro Torres",
+        "Jared Silvestre",
+        "Taro Amano",
+        "Mark Magante"
+    ],
+
+    science: [
+        "Ryle Benipayo",
+        "Jethro Torres",
+        "Mark Herrington",
+        "Jared Silvestre"
+    ],
+
+    math: [
+        "Taro Amano",
+        "Jared Silvestre",
+        "Mark Magante",
+        "Ryle Benipayo"
+    ],
+
+    cocc: [
+        "Taro Amano",
+        "Mark Herrington",
+        "Jethro Torres",
+        "Jared Silvestre"
+    ],
+
+    varsity_volleyball: [
+        "Mark Magante",
+        "Ryle Benipayo",
+        "Jethro Torres",
+        "Mark Herrington"
+    ]
+
+};
+
+
+// VERIFY MEMBERSHIP FUNCTION
+
+function checkMembership() {
+
+    const clubSelect = document.getElementById("club");
+
+    const nameInput = document.getElementById("student-name");
+
+    const result = document.getElementById("result");
+
+    const club = clubSelect.value;
+
+    const studentName = nameInput.value.trim();
+
+
+    // EMPTY INPUT VALIDATION
+
+    if (studentName === "") {
+
+        result.className = "result-panel neutral";
+
+        result.innerHTML = `
+            <div class="status-icon">⚠️</div>
+            <strong>Please enter a student name.</strong>
+        `;
+
+        nameInput.focus();
+
+        return;
+    }
+
+
+    // GET MEMBERS
+
+    const members = clubMembers[club] || [];
+
+
+    // CHECK MEMBERSHIP
+
+    const found = members.some(
+        member => member.toLowerCase() === studentName.toLowerCase()
+    );
+
+
+    // GET CLUB NAME
+
+    const clubName = clubSelect.options[
+        clubSelect.selectedIndex
+    ].text;
+
+
+    // DISPLAY SUCCESS
+
+    if (found) {
+
+        result.className = "result-panel success-panel";
+
+        result.innerHTML = `
+            <div class="status-icon">✅</div>
+
+            <div class="fw-bold mb-2">
+                Membership Confirmed!
+            </div>
+
+            <div>
+                ${escapeHTML(studentName)} is an active member
+                of ${escapeHTML(clubName)}.
+            </div>
+        `;
+
+    }
+
+
+    // DISPLAY FAILURE
+
+    else {
+
+        result.className = "result-panel fail-panel";
+
+        result.innerHTML = `
+            <div class="status-icon">❌</div>
+
+            <div class="fw-bold mb-2">
+                Membership Not Found!
+            </div>
+
+            <div>
+                ${escapeHTML(studentName)} is not listed in
+                ${escapeHTML(clubName)}.
+            </div>
+        `;
+
+    }
+
+}
+
+
+// HTML ESCAPE FUNCTION
+
+function escapeHTML(text) {
+
+    const element = document.createElement("div");
+
+    element.textContent = text;
+
+    return element.innerHTML;
+
+}
+
+
+// CONNECT VERIFY BUTTON
+
+document.getElementById("verify-button")
+    .addEventListener("click", checkMembership);
+
+
+// ENTER KEY SUPPORT
+
+document.getElementById("student-name")
+    .addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+
+            checkMembership();
+
+        }
+
+    });
+
+</script>
+
+
+<!-- BOOTSTRAP JAVASCRIPT -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
